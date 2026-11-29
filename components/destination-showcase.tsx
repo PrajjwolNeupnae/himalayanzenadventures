@@ -2,8 +2,8 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
-import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowLeft, ArrowRight, MapPin, Pause, Play } from 'lucide-react'
 
 const destinations = [
   {
@@ -65,9 +65,19 @@ const destinations = [
 
 export function DestinationShowcase() {
   const [active, setActive] = useState(0)
+  const [isPlaying, setIsPlaying] = useState(true)
   const destination = destinations[active]
   const previous = () => setActive((current) => (current - 1 + destinations.length) % destinations.length)
   const next = () => setActive((current) => (current + 1) % destinations.length)
+
+  useEffect(() => {
+    if (!isPlaying) return
+
+    const timeout = window.setTimeout(() => {
+      setActive((current) => (current + 1) % destinations.length)
+    }, 5000)
+    return () => window.clearTimeout(timeout)
+  }, [active, isPlaying])
 
   return (
     <section className="destination-showcase" aria-labelledby="destination-title">
@@ -100,6 +110,9 @@ export function DestinationShowcase() {
             </nav>
             <div className="destination-controls" aria-label="Carousel controls">
               <span className="destination-count">0{active + 1} <i>/ 0{destinations.length}</i></span>
+              <button type="button" onClick={() => setIsPlaying((playing) => !playing)} aria-label={isPlaying ? 'Pause automatic rotation' : 'Resume automatic rotation'}>
+                {isPlaying ? <Pause size={18} /> : <Play size={18} />}
+              </button>
               <button type="button" onClick={previous} aria-label="Previous destination"><ArrowLeft size={18} /></button>
               <button type="button" onClick={next} aria-label="Next destination"><ArrowRight size={18} /></button>
             </div>
