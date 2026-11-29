@@ -65,19 +65,33 @@ const destinations = [
 
 export function DestinationShowcase() {
   const [active, setActive] = useState(0)
+  const [previous, setPrevious] = useState<number | null>(null)
   const [isPlaying, setIsPlaying] = useState(true)
   const destination = destinations[active]
-  const previous = () => setActive((current) => (current - 1 + destinations.length) % destinations.length)
-  const next = () => setActive((current) => (current + 1) % destinations.length)
+  const selectDestination = (index: number) => {
+    if (index === active) return
+    setPrevious(active)
+    setActive(index)
+  }
+  const previousDestination = () => selectDestination((active - 1 + destinations.length) % destinations.length)
+  const nextDestination = () => selectDestination((active + 1) % destinations.length)
 
   useEffect(() => {
     if (!isPlaying) return
 
     const timeout = window.setTimeout(() => {
+      setPrevious(active)
       setActive((current) => (current + 1) % destinations.length)
     }, 5000)
     return () => window.clearTimeout(timeout)
   }, [active, isPlaying])
+
+  useEffect(() => {
+    if (previous === null) return
+
+    const timeout = window.setTimeout(() => setPrevious(null), 800)
+    return () => window.clearTimeout(timeout)
+  }, [active, previous])
 
   return (
     <section className="destination-showcase" aria-labelledby="destination-title">
@@ -86,9 +100,18 @@ export function DestinationShowcase() {
           <div><span className="landing-eyebrow">A CLOSER LOOK AT THE RANGE</span><h2 id="destination-title">THE HIMALAYA, IN FRAME.</h2></div>
           <p>From technical summit routes to sacred circuits, find the mountain that is calling you.</p>
         </div>
-        <div className="destination-carousel" aria-roledescription="carousel" aria-label="Himalayan destinations">
+        <div className={`destination-carousel${isPlaying ? '' : ' is-paused'}`} aria-roledescription="carousel" aria-label="Himalayan destinations">
           <Link href={destination.href} className="destination-image-link" aria-label={`Explore ${destination.name}`}>
-            <div className="destination-photos" key={destination.name}>
+            {previous !== null && (
+              <div className="destination-photos destination-photos-previous" aria-hidden="true">
+                {destinations[previous].images.map((image, index) => (
+                  <div className={`destination-photo destination-photo-${index + 1}`} key={image.src}>
+                    <Image src={image.src} alt="" fill sizes="(max-width: 650px) 33vw, (max-width: 1000px) 30vw, 28vw" className="destination-image" />
+                  </div>
+                ))}
+              </div>
+            )}
+            <div className="destination-photos destination-photos-current" key={destination.name}>
               {destination.images.map((image, index) => (
                 <div className={`destination-photo destination-photo-${index + 1}`} key={image.src}>
                   <Image src={image.src} alt={image.alt} fill priority={active === 0} sizes="(max-width: 650px) 33vw, (max-width: 1000px) 30vw, 28vw" className="destination-image" />
@@ -102,19 +125,19 @@ export function DestinationShowcase() {
           <div className="destination-footer">
             <nav className="destination-pagination" aria-label="Choose a destination">
               {destinations.map((item, index) => (
-                <button key={item.name} type="button" className={`destination-pagination-item${index === active ? ' is-active' : ''}`} onClick={() => setActive(index)} aria-label={`Show ${item.name}`} aria-current={index === active ? 'true' : undefined}>
-                  <span className="destination-pagination-progress" aria-hidden="true"><span /></span>
+                <button key={item.name} type="button" className={`destination-pagination-item${index === active ? ' is-active' : ''}`} onClick={() => selectDestination(index)} aria-label={`Show ${item.name}`} aria-current={index === active ? 'true' : undefined}>
+                  <span className="destination-pagination-progress" aria-hidden="true"><span key={`${active}-${isPlaying}`} /></span>
                   <span className="destination-pagination-label">{item.name}</span>
                 </button>
               ))}
             </nav>
             <div className="destination-controls" aria-label="Carousel controls">
               <span className="destination-count">0{active + 1} <i>/ 0{destinations.length}</i></span>
-              <button type="button" onClick={() => setIsPlaying((playing) => !playing)} aria-label={isPlaying ? 'Pause automatic rotation' : 'Resume automatic rotation'}>
+              <button type="button" onClick={() => setIsPlaying((playing) => !playing)} aria-label={isPlaying ? 'Pause automatic rotation' : 'Resume automatic rotation'} aria-pressed={!isPlaying}>
                 {isPlaying ? <Pause size={18} /> : <Play size={18} />}
               </button>
-              <button type="button" onClick={previous} aria-label="Previous destination"><ArrowLeft size={18} /></button>
-              <button type="button" onClick={next} aria-label="Next destination"><ArrowRight size={18} /></button>
+              <button type="button" onClick={previousDestination} aria-label="Previous destination"><ArrowLeft size={18} /></button>
+              <button type="button" onClick={nextDestination} aria-label="Next destination"><ArrowRight size={18} /></button>
             </div>
           </div>
         </div>

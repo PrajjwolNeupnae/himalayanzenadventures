@@ -8,23 +8,26 @@
 .destination-heading .landing-eyebrow{color:#cbb79f}
 .destination-carousel{overflow:hidden}
 .destination-image-link{position:relative;display:block;isolation:isolate;height:clamp(390px,48vw,620px);overflow:hidden;background:#171310;color:#fff}
-.destination-photos{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.8vw,22px);padding:0 clamp(8px,1.8vw,22px);animation:destination-arrive .75s cubic-bezier(.2,.65,.3,1) both}
+.destination-photos{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.8vw,22px);padding:0 clamp(8px,1.8vw,22px)}
+.destination-photos-previous{z-index:0;animation:destination-exit .8s ease both}
+.destination-photos-current{z-index:1;animation:destination-arrive .8s cubic-bezier(.2,.65,.3,1) both}
 .destination-photo{position:relative;overflow:hidden;background:#34302b}
 .destination-image{object-fit:cover;transition:transform .9s cubic-bezier(.2,.65,.3,1),opacity .3s}
 .destination-photo:nth-child(2) .destination-image{object-position:center 43%}
 .destination-photo:nth-child(3) .destination-image{object-position:center 58%}
 .destination-image-link:hover .destination-image{transform:scale(1.035)}
-.destination-image-overlay{position:absolute;z-index:0;inset:0;background:linear-gradient(0deg,rgba(18,14,12,.62),rgba(18,14,12,.04) 36%,rgba(18,14,12,.16)),linear-gradient(90deg,rgba(18,14,12,.16),transparent 45%,rgba(18,14,12,.16));pointer-events:none}
-.destination-location,.destination-elevation{position:absolute;z-index:1;top:22px;display:inline-flex;align-items:center;gap:7px;color:#fff;font:500 9px var(--landing-body);letter-spacing:.14em}
+.destination-image-overlay{position:absolute;z-index:2;inset:0;background:linear-gradient(0deg,rgba(18,14,12,.62),rgba(18,14,12,.04) 36%,rgba(18,14,12,.16)),linear-gradient(90deg,rgba(18,14,12,.16),transparent 45%,rgba(18,14,12,.16));pointer-events:none}
+.destination-location,.destination-elevation{position:absolute;z-index:3;top:22px;display:inline-flex;align-items:center;gap:7px;color:#fff;font:500 9px var(--landing-body);letter-spacing:.14em}
 .destination-location{left:24px;padding:10px 12px;background:rgba(23,19,16,.55);backdrop-filter:blur(8px)}
 .destination-elevation{right:24px;padding:10px 12px;border:1px solid rgba(255,255,255,.45);font-family:monospace}
 .destination-footer{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:22px 0 0}
 .destination-pagination{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(14px,2.2vw,34px);flex:1;min-width:0}
 .destination-pagination-item{display:flex;flex:1 1 0;min-width:0;flex-direction:column;gap:11px;padding:0;border:0;background:transparent;color:#bfb4aa;text-align:left;cursor:pointer}
 .destination-pagination-progress{height:1px;width:100%;background:rgba(255,255,255,.24);overflow:hidden}
-.destination-pagination-progress span{display:block;width:0;height:100%;background:#d8b997;transition:width .35s ease}
+.destination-pagination-progress span{display:block;width:0;height:100%;background:#d8b997}
 .destination-pagination-item.is-active{color:#fff}
-.destination-pagination-item.is-active .destination-pagination-progress span{width:100%}
+.destination-pagination-item.is-active .destination-pagination-progress span{animation:destination-progress 5s linear forwards}
+.destination-carousel.is-paused .destination-pagination-item.is-active .destination-pagination-progress span{animation-play-state:paused}
 .destination-pagination-label{font:500 12px var(--landing-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .destination-pagination-item:hover .destination-pagination-label{color:#fff}
 .destination-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}
@@ -33,7 +36,9 @@
 .destination-controls button{width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
 .destination-controls button:hover{background:#f7f3ed;color:#211b17;border-color:#f7f3ed}
 .destination-controls button:focus-visible,.destination-pagination-item:focus-visible{outline:2px solid #d8b997;outline-offset:4px}
-@keyframes destination-arrive{from{opacity:.5;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}
+@keyframes destination-arrive{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}
+@keyframes destination-exit{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.99)}}
+@keyframes destination-progress{from{width:0}to{width:100%}}
 .guides-section{background:#fff;color:#111}
 .guides-intro{max-width:810px;margin:-8px 0 30px}
 .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
