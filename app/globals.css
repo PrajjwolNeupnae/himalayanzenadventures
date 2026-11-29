@@ -84,7 +84,6 @@ h2 em{font-style:normal;color:var(--red)}
 .landing-book{min-height:38px;padding-inline:17px;box-shadow:0 6px 20px rgba(37,99,235,.22)}
 .landing-hero{position:relative;isolation:isolate;min-height:max(640px,92vh);display:flex;align-items:flex-end;overflow:hidden;background:#101113;color:#fff;padding:150px 0 100px;background-image:url('/everest-hero.png');background-position:center;background-size:cover}
 .landing-hero-image{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:center 48%;transform:scale(1.025);animation:hero-arrive 1.2s cubic-bezier(.2,.7,.2,1) both}
-.landing-hero-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,10,13,.58),rgba(7,10,13,.18) 58%,rgba(7,10,13,.06)),linear-gradient(0deg,rgba(7,10,13,.48),transparent 72%)}
 .landing-hero-content{width:min(1320px,calc(100% - 80px));position:relative;z-index:1}
 .landing-kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.28);background:rgba(12,15,18,.46);padding:7px 11px;font:600 9px var(--landing-body);letter-spacing:.17em;color:#fff}
 .landing-kicker i{width:5px;height:5px;background:#3b82f6;border-radius:50%}

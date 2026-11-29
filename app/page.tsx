@@ -142,7 +142,6 @@ export default function Home() {
           >
             <source src="/himalayan-banner.mp4" type="video/mp4" />
           </video>
-          <div className="landing-hero-scrim" />
           <div className="landing-hero-content landing-shell">
             <span className="landing-kicker"><i /> PREMIER HIMALAYAN & CASCADES ALPINE GUIDING</span>
             <h1 id="landing-title">HIGHER<br />PERSPECTIVE.</h1>
