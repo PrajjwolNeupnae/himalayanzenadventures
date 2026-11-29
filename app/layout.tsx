@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import './landing-enhancements.css'
 
 export const metadata: Metadata = {
   title: 'Himalayan Zen | Guided Mountain Expeditions',

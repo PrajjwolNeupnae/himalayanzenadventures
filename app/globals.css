@@ -65,37 +65,37 @@ h2 em{font-style:normal;color:var(--red)}
 /* Landing page styling follows the supplied Himalayan Zen editorial reference. */
 :root{--landing-blue:#2563eb;--landing-slate:#4b5563;--landing-border:#e5e7eb;--landing-display:'Oswald','Arial Narrow',Impact,sans-serif;--landing-body:'Work Sans',Arial,sans-serif}
 .landing-shell{width:min(1320px,calc(100% - 80px));margin-inline:auto}
-.site-header-landing{height:84px;background:linear-gradient(180deg,rgba(0,0,0,.83),rgba(0,0,0,.18));border:0;color:#fff}
+.site-header-landing{height:84px;position:relative;inset:auto;background:#fff;border:0;border-bottom:1px solid #e5e7eb;color:#111;box-shadow:0 2px 10px rgba(17,24,39,.04)}
 .landing-header-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.landing-wordmark{display:flex;align-items:center;gap:11px;color:#fff;flex-shrink:0}
+.landing-wordmark{display:flex;align-items:center;gap:11px;color:#111;flex-shrink:0}
 .landing-wordmark>span{width:50px;height:34px;display:grid;place-items:center;background:rgba(255,255,255,.78);color:#111;font:700 12px var(--landing-display);letter-spacing:.08em}
 .landing-wordmark b{font:600 10px/1.15 var(--landing-display);letter-spacing:.12em}
 .landing-wordmark small{display:block;margin-top:4px;font:500 7px/1 var(--landing-body);letter-spacing:.2em;color:rgba(255,255,255,.67)}
 .landing-nav{display:flex;align-items:center;gap:clamp(15px,2.3vw,36px);margin-left:auto}
-.landing-nav a,.landing-phone,.landing-book{font:600 10px var(--landing-display);letter-spacing:.14em;color:rgba(255,255,255,.9);white-space:nowrap}
-.landing-nav a:hover{color:#93b4ff}
+.landing-nav a,.landing-phone,.landing-book{font:600 10px var(--landing-display);letter-spacing:.14em;color:#252a30;white-space:nowrap}
+.landing-nav a:hover{color:var(--landing-blue)}
 .landing-header-actions{display:flex;align-items:center;gap:17px}
-.landing-phone{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.73);font-family:monospace;font-size:9px;letter-spacing:0}
-.landing-phone svg,.landing-search{color:#60a5fa}
+.landing-phone{display:flex;align-items:center;gap:7px;color:#525a64;font-family:monospace;font-size:9px;letter-spacing:0}
+.landing-phone svg,.landing-search{color:var(--landing-blue)}
 .landing-search{display:grid;place-items:center;padding:5px}
 .landing-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 20px;font:700 10px var(--landing-display);letter-spacing:.13em;transition:background .2s ease,color .2s ease,border-color .2s ease}
 .landing-button-blue{background:var(--landing-blue);color:#fff}
 .landing-button-blue:hover{background:#1d4ed8}
 .landing-book{min-height:38px;padding-inline:17px;box-shadow:0 6px 20px rgba(37,99,235,.22)}
 .landing-hero{position:relative;isolation:isolate;min-height:max(640px,92vh);display:flex;align-items:flex-end;overflow:hidden;background:#101113;color:#fff;padding:150px 0 100px;background-image:url('/everest-hero.png');background-position:center;background-size:cover}
-.landing-hero-image{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:center 48%;filter:brightness(.77);transform:scale(1.025)}
-.landing-hero-scrim{position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.15) 72%),linear-gradient(90deg,rgba(0,0,0,.48),transparent 78%)}
+.landing-hero-image{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:center 48%;transform:scale(1.025);animation:hero-arrive 1.2s cubic-bezier(.2,.7,.2,1) both}
+.landing-hero-scrim{display:none}
 .landing-hero-content{width:min(1320px,calc(100% - 80px));position:relative;z-index:1}
-.landing-kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.1);padding:6px 10px;font:500 9px var(--landing-body);letter-spacing:.17em;color:#f4f4f5}
+.landing-kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(17,17,17,.12);background:rgba(255,255,255,.82);padding:7px 11px;font:600 9px var(--landing-body);letter-spacing:.17em;color:#23272b}
 .landing-kicker i{width:5px;height:5px;background:#3b82f6;border-radius:50%}
-.landing-hero h1{font:700 clamp(62px,8vw,112px)/.9 var(--landing-display);letter-spacing:-.025em;text-transform:uppercase;margin:22px 0 17px;max-width:780px}
-.landing-hero-content>p{max-width:600px;color:#d4d4d8;font:400 15px/1.75 var(--landing-body);margin:0}
+.landing-hero h1{font:700 clamp(62px,8vw,112px)/.9 var(--landing-display);letter-spacing:-.025em;text-transform:uppercase;color:#111;text-shadow:0 2px 24px rgba(255,255,255,.42);margin:22px 0 17px;max-width:780px;animation:content-arrive .8s .12s both}
+.landing-hero-content>p{max-width:600px;color:#20252a;text-shadow:0 1px 18px rgba(255,255,255,.8);font:400 18px/1.75 var(--landing-body);margin:0}
 .landing-hero-actions{display:flex;align-items:center;gap:16px;margin-top:25px}
 .landing-hero-actions .landing-button{min-height:48px;padding-inline:22px}
-.landing-button-ghost{color:#fff;border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.035)}
+.landing-button-ghost{color:#111;border:1px solid rgba(17,17,17,.62);background:rgba(255,255,255,.48)}
 .landing-button-ghost:hover{background:rgba(255,255,255,.16)}
-.landing-coordinates{position:absolute;right:max(40px,calc((100vw - 1320px)/2));bottom:42px;display:flex;flex-direction:column;align-items:flex-end;gap:3px;color:rgba(255,255,255,.67);font:9px/1.5 monospace;letter-spacing:.07em}
-.landing-coordinates strong{color:#fff;font-size:9px}
+.landing-coordinates{position:absolute;right:max(40px,calc((100vw - 1320px)/2));bottom:42px;display:flex;flex-direction:column;align-items:flex-end;gap:3px;color:#343a40;text-shadow:0 1px 10px rgba(255,255,255,.8);font:9px/1.5 monospace;letter-spacing:.07em}
+.landing-coordinates strong{color:#111;font-size:9px}
 .trip-finder{position:relative;z-index:2;width:min(1150px,calc(100% - 80px));margin:-26px auto 0;background:#fff;border:1px solid #dedfe1;box-shadow:0 15px 34px rgba(0,0,0,.12);padding:19px 22px}
 .trip-finder-inner{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
 .finder-label{font:500 9px var(--landing-body);color:#9ca3af;letter-spacing:.13em;white-space:nowrap}
