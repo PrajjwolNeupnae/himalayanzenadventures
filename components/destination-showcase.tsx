@@ -88,7 +88,6 @@ export function DestinationShowcase() {
             <div className="destination-image-overlay" aria-hidden="true" />
             <span className="destination-location"><MapPin size={14} /> {destination.region}</span>
             <span className="destination-elevation">{destination.elevation}</span>
-            <h3 className="destination-image-title" aria-live="polite">{destination.name}</h3>
           </Link>
           <div className="destination-footer">
             <nav className="destination-pagination" aria-label="Choose a destination">

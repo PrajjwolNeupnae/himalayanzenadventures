@@ -18,7 +18,6 @@
 .destination-location,.destination-elevation{position:absolute;z-index:1;top:22px;display:inline-flex;align-items:center;gap:7px;color:#fff;font:500 9px var(--landing-body);letter-spacing:.14em}
 .destination-location{left:24px;padding:10px 12px;background:rgba(23,19,16,.55);backdrop-filter:blur(8px)}
 .destination-elevation{right:24px;padding:10px 12px;border:1px solid rgba(255,255,255,.45);font-family:monospace}
-.destination-image-title{position:absolute;z-index:1;inset:50% 18px auto;transform:translateY(-50%);margin:0;text-align:center;font:600 clamp(42px,8vw,108px)/.9 var(--landing-display);letter-spacing:-.035em;text-shadow:0 3px 30px rgba(0,0,0,.42);text-wrap:balance}
 .destination-footer{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:22px 0 0}
 .destination-pagination{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(14px,2.2vw,34px);flex:1;min-width:0}
 .destination-pagination-item{display:flex;flex:1 1 0;min-width:0;flex-direction:column;gap:11px;padding:0;border:0;background:transparent;color:#bfb4aa;text-align:left;cursor:pointer}
