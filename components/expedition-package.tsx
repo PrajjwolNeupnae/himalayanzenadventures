@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight, Check, Download, MapPin, ShieldCheck, X } from 'lucide-react'
 import { ExpeditionHeader, LandingFooter } from '@/components/site-chrome'
 import { ExpeditionAccordion } from '@/components/expedition-accordion'
+import { ItineraryAccordion } from '@/components/itinerary-accordion'
 
 const metrics = [
   ['DURATION', '60 DAYS', 'APR 05 – JUN 03'],
@@ -109,7 +110,9 @@ function RouteAndCamps() {
 }
 
 function ExpeditionItinerary() {
-  return <section className="ev-itinerary ev-section" id="itinerary"><div className="ev-shell"><div className="ev-section-heading"><div><span className="ev-section-index">// 03 STRATEGIC CHRONOLOGY</span><h2>60-DAY DETAILED ITINERARY</h2><p>Day-by-day progression from Kathmandu to the summit and return, paced around acclimatization windows and weather buffers.</p></div><span className="ev-route-chip">EXPEDITION PROTOCOL: 60-DAY SEQUENTIAL LOG</span></div><div className="ev-itinerary-list">{itinerary.map(([day, title, elevation, body], index) => <article className="ev-day" key={day}><div className="ev-day-heading"><div><span className={index === 10 ? 'ev-day-number ev-day-current' : 'ev-day-number'}>{day}</span><h3>{title}</h3></div><strong>{elevation}</strong></div><p>{body}</p></article>)}</div></div></section>
+  const items = itinerary.map(([day, title, elevation, body]) => ({ day, title, elevation, body }))
+
+  return <section className="ev-itinerary ev-section" id="itinerary"><div className="ev-shell"><div className="ev-section-heading"><div><span className="ev-section-index">// 03 STRATEGIC CHRONOLOGY</span><h2>60-DAY DETAILED ITINERARY</h2><p>Day-by-day progression from Kathmandu to the summit and return, paced around acclimatization windows and weather buffers.</p></div><span className="ev-route-chip">EXPEDITION PROTOCOL: 60-DAY SEQUENTIAL LOG</span></div><ItineraryAccordion items={items} /></div></section>
 }
 
 function SafetySection() {
