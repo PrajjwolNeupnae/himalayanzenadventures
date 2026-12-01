@@ -7,6 +7,8 @@ type ItineraryItem = {
   title: string
   elevation: string
   body: string
+  accommodation?: string
+  food?: string
 }
 
 type ItineraryAccordionProps = {
@@ -27,13 +29,16 @@ export function ItineraryAccordion({ items }: ItineraryAccordionProps) {
 
   return (
     <div className="ev-itinerary-accordion">
-      <div className="ev-itinerary-navigation" role="group" aria-label="Itinerary display controls">
-        <button type="button" onClick={() => setOpenItems(new Set(items.map((_, index) => index)))}>
-          Expand all
-        </button>
-        <button type="button" onClick={() => setOpenItems(new Set())}>
-          Collapse all
-        </button>
+      <div className="ev-itinerary-toolbar">
+        <p className="ev-itinerary-key"><strong>MEAL KEY</strong> · B Breakfast · L Lunch · D Dinner</p>
+        <div className="ev-itinerary-navigation" role="group" aria-label="Itinerary display controls">
+          <button type="button" onClick={() => setOpenItems(new Set(items.map((_, index) => index)))}>
+            Expand all
+          </button>
+          <button type="button" onClick={() => setOpenItems(new Set())}>
+            Collapse all
+          </button>
+        </div>
       </div>
       <div className="ev-itinerary-list">
         {items.map((item, index) => {
@@ -71,6 +76,25 @@ export function ItineraryAccordion({ items }: ItineraryAccordionProps) {
               >
                 <div className="ev-day-body">
                   <p>{item.body}</p>
+                  {(item.accommodation || item.food) && (
+                    <div className="ev-day-included">
+                      <span className="ev-day-included-label">Included details</span>
+                      <dl>
+                        {item.accommodation && (
+                          <div>
+                            <dt>Accommodation</dt>
+                            <dd>{item.accommodation}</dd>
+                          </div>
+                        )}
+                        {item.food && (
+                          <div>
+                            <dt>Food</dt>
+                            <dd>{item.food}</dd>
+                          </div>
+                        )}
+                      </dl>
+                    </div>
+                  )}
                 </div>
               </div>
             </article>

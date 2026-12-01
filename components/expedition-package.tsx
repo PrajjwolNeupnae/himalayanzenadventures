@@ -58,6 +58,34 @@ const itinerary = [
   ['DAY 60', 'Depart Kathmandu', 'INTERNATIONAL TRANSIT', 'Private airport transfer to Tribhuvan International Airport for onward travel.'],
 ]
 
+const itineraryIncludedDetails: Record<string, { accommodation: string; food: string }> = {
+  'DAY 01': { accommodation: 'Hotel in Kathmandu', food: 'D' },
+  'DAY 02': { accommodation: 'Hotel in Kathmandu', food: 'BLD' },
+  'DAY 03': { accommodation: 'Teahouse / lodge', food: 'BLD' },
+  'DAY 04': { accommodation: 'Teahouse / lodge', food: 'BLD' },
+  'DAY 05': { accommodation: 'Teahouse / lodge', food: 'BLD' },
+  'DAY 06': { accommodation: 'Teahouse / lodge', food: 'BLD' },
+  'DAY 07': { accommodation: 'Teahouse / lodge', food: 'BLD' },
+  'DAY 08': { accommodation: 'Teahouse / lodge', food: 'BLD' },
+  'DAY 09': { accommodation: 'Teahouse / lodge', food: 'BLD' },
+  'DAY 10': { accommodation: 'Teahouse / lodge', food: 'BLD' },
+  'DAY 11': { accommodation: 'Expedition base-camp dome', food: 'BLD' },
+  'DAYS 12–14': { accommodation: 'Base camp / training camp', food: 'BLD' },
+  'DAYS 15–18': { accommodation: 'Camp 1 / Camp 2 tents', food: 'BLD' },
+  'DAYS 19–21': { accommodation: 'Camp 3 / Base Camp', food: 'BLD' },
+  'DAYS 22–26': { accommodation: 'Expedition base-camp dome', food: 'BLD' },
+  'DAYS 27–32': { accommodation: 'Camp 2 / Camp 3 tents', food: 'BLD' },
+  'DAYS 33–38': { accommodation: 'Teahouse / lodge', food: 'BLD' },
+  'DAYS 39–43': { accommodation: 'Expedition base-camp dome', food: 'BLD' },
+  'DAYS 44–49': { accommodation: 'High-altitude camps', food: 'BLD' },
+  'DAYS 50–52': { accommodation: 'Expedition base-camp dome', food: 'BLD' },
+  'DAYS 53–54': { accommodation: 'Expedition base-camp dome', food: 'BLD' },
+  'DAYS 55–56': { accommodation: 'Base-camp packout camp', food: 'BLD' },
+  'DAYS 57–58': { accommodation: 'Hotel in Kathmandu', food: 'BLD' },
+  'DAY 59': { accommodation: 'Hotel in Kathmandu', food: 'BLD' },
+  'DAY 60': { accommodation: 'Departure day', food: 'B' },
+}
+
 const safeguards = [
   ['6 CYLINDERS PER CLIMBER', 'Carbon-composite cylinders, TopOut masks, precision regulators, and planned flow rates up to 4.0 L/min for the summit bid.'],
   ['LIVE SATELLITE COMMS', 'Starlink at Base Camp and Camp 2, Garmin inReach tracking for each climber, and VHF radio monitoring around the clock.'],
@@ -110,7 +138,13 @@ function RouteAndCamps() {
 }
 
 function ExpeditionItinerary() {
-  const items = itinerary.map(([day, title, elevation, body]) => ({ day, title, elevation, body }))
+  const items = itinerary.map(([day, title, elevation, body]) => ({
+    day,
+    title,
+    elevation,
+    body,
+    ...itineraryIncludedDetails[day],
+  }))
 
   return <section className="ev-itinerary ev-section" id="itinerary"><div className="ev-shell"><div className="ev-section-heading"><div><span className="ev-section-index">// 03 STRATEGIC CHRONOLOGY</span><h2>60-DAY DETAILED ITINERARY</h2><p>Day-by-day progression from Kathmandu to the summit and return, paced around acclimatization windows and weather buffers.</p></div><span className="ev-route-chip">EXPEDITION PROTOCOL: 60-DAY SEQUENTIAL LOG</span></div><ItineraryAccordion items={items} /></div></section>
 }
