@@ -12,6 +12,8 @@ import {
   Mail,
 } from 'lucide-react'
 import { LandingFooter, SiteHeader } from '@/components/site-chrome'
+import { DestinationShowcase } from '@/components/destination-showcase'
+import { DispatchSection, GuidesSection } from '@/components/landing-editorial'
 
 const expeditions = [
   {
@@ -140,7 +142,6 @@ export default function Home() {
           >
             <source src="/himalayan-banner.mp4" type="video/mp4" />
           </video>
-          <div className="landing-hero-scrim" />
           <div className="landing-hero-content landing-shell">
             <span className="landing-kicker"><i /> PREMIER HIMALAYAN & CASCADES ALPINE GUIDING</span>
             <h1 id="landing-title">HIGHER<br />PERSPECTIVE.</h1>
@@ -227,6 +228,8 @@ export default function Home() {
           </div>
         </section>
 
+        <DestinationShowcase />
+
         <div className="field-ticker" aria-label="Expedition highlights"><div className="field-ticker-track">{[...tickerItems, ...tickerItems].map(({ label, icon: Icon }, index) => <span className="field-ticker-item" key={`${label}-${index}`}><Icon size={14} aria-hidden="true" /><span>{label}</span></span>)}</div></div>
 
         <section className="why-section landing-shell" id="why-us">
@@ -241,6 +244,9 @@ export default function Home() {
           <div className="stories-heading"><div><span className="landing-eyebrow">FROM THE FIELD</span><h2>STORIES &amp; CLIMBER DISPATCHES</h2></div><p>4.9★ AVERAGE RATING&nbsp; · &nbsp;340+ VERIFIED HIGH-ALTITUDE EXPEDITIONS</p></div>
           <div className="story-grid">{stories.map((story) => <article className="story-card" key={story.name}><div className="story-stars" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, index) => <Star size={13} fill="currentColor" key={index} />)}</div><blockquote>“{story.quote}”</blockquote><div className="story-byline"><div><strong>{story.name}</strong><span>{story.trip}</span></div><span className="verified-label">VERIFIED</span></div></article>)}</div>
         </div></section>
+
+        <GuidesSection />
+        <DispatchSection />
 
         <section className="landing-contact" id="contact"><Image src="/summit-climber.png" alt="A climber on a high Himalayan ridge" fill sizes="100vw" /><div className="landing-contact-overlay" /><div className="landing-shell landing-contact-inner"><div><span className="landing-eyebrow">YOUR NEXT OBJECTIVE</span><h2>MAKE IT HAPPEN.</h2><p>Tell us your mountaineering ambitions, timeframe, and experience level. Connect directly with our expedition directors in Portland or our summit leaders in Kathmandu.</p><div className="contact-buttons"><a href="https://wa.me/15039982034" className="landing-button landing-button-blue"><Phone size={14} /> CHAT ON WHATSAPP <ArrowRight size={14} /></a><a href="mailto:himalayan.zen.adventure@gmail.com" className="landing-button landing-button-ghost"><Mail size={14} /> EMAIL PORTLAND OFFICE</a></div><div className="contact-details"><div><span>PORTLAND, USA</span><strong>+1-503-998-2034</strong></div><div><span>KATHMANDU BASE</span><strong>NEPAL EXPEDITION HQ</strong></div><div><span>RESPONSE TIME</span><strong>WITHIN 24 HOURS</strong></div></div></div></div></section>
       </main>

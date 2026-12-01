@@ -2,6 +2,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Check, Download, MapPin, ShieldCheck, X } from 'lucide-react'
 import { ExpeditionHeader, LandingFooter } from '@/components/site-chrome'
+import { ExpeditionAccordion } from '@/components/expedition-accordion'
+import { ItineraryAccordion } from '@/components/itinerary-accordion'
 
 const metrics = [
   ['DURATION', '60 DAYS', 'APR 05 – JUN 03'],
@@ -12,11 +14,11 @@ const metrics = [
   ['BASE INVESTMENT', '$68,500', 'USD ALL-INCLUSIVE'],
 ]
 
-const pillars = [
-  ['1:1 SHERPA RATIO', 'A dedicated, internationally licensed Sherpa partner focused on your pace, oxygen flow, and safety throughout the summit push.', ShieldCheck],
-  ['SUMMIT OXYGEN MATRIX', 'Six 4-liter carbon-fiber cylinders, TopOut masks, redundant regulators, and emergency reserves at Camp 3 and the South Col.', MapPin],
-  ['BOUTIQUE BASE CAMP', 'Private sleeping domes, thermal mattresses, a heated dining marquee, espresso bar, satellite connectivity, and a resident medical officer.', Check],
-  ['PACIFIC NW FOUNDATION', 'Pre-season acclimatization guidance, aerobic benchmarks, and technical gear consults with our Oregon alpine director.', ArrowRight],
+const features = [
+  { title: '1:1 SHERPA RATIO', body: 'A dedicated, internationally licensed Sherpa partner focused on your pace, oxygen flow, and safety throughout the summit push.' },
+  { title: 'SUMMIT OXYGEN MATRIX', body: 'Six 4-liter carbon-fiber cylinders, TopOut masks, redundant regulators, and emergency reserves at Camp 3 and the South Col.' },
+  { title: 'BOUTIQUE BASE CAMP', body: 'Private sleeping domes, thermal mattresses, a heated dining marquee, espresso bar, satellite connectivity, and a resident medical officer.' },
+  { title: 'PACIFIC NW FOUNDATION', body: 'Pre-season acclimatization guidance, aerobic benchmarks, and technical gear consults with our Oregon alpine director.' },
 ]
 
 const camps = [
@@ -55,6 +57,34 @@ const itinerary = [
   ['DAY 59', 'Ministry Debrief & Summit Gala', '1,400 M / 4,593 FT', 'Verify summit logs with the Ministry of Tourism and celebrate with the Western and Sherpa guiding team.'],
   ['DAY 60', 'Depart Kathmandu', 'INTERNATIONAL TRANSIT', 'Private airport transfer to Tribhuvan International Airport for onward travel.'],
 ]
+
+const itineraryIncludedDetails: Record<string, { accommodation: string; food: string }> = {
+  'DAY 01': { accommodation: 'Hotel in Kathmandu', food: 'D' },
+  'DAY 02': { accommodation: 'Hotel in Kathmandu', food: 'BLD' },
+  'DAY 03': { accommodation: 'Teahouse / lodge', food: 'BLD' },
+  'DAY 04': { accommodation: 'Teahouse / lodge', food: 'BLD' },
+  'DAY 05': { accommodation: 'Teahouse / lodge', food: 'BLD' },
+  'DAY 06': { accommodation: 'Teahouse / lodge', food: 'BLD' },
+  'DAY 07': { accommodation: 'Teahouse / lodge', food: 'BLD' },
+  'DAY 08': { accommodation: 'Teahouse / lodge', food: 'BLD' },
+  'DAY 09': { accommodation: 'Teahouse / lodge', food: 'BLD' },
+  'DAY 10': { accommodation: 'Teahouse / lodge', food: 'BLD' },
+  'DAY 11': { accommodation: 'Expedition base-camp dome', food: 'BLD' },
+  'DAYS 12–14': { accommodation: 'Base camp / training camp', food: 'BLD' },
+  'DAYS 15–18': { accommodation: 'Camp 1 / Camp 2 tents', food: 'BLD' },
+  'DAYS 19–21': { accommodation: 'Camp 3 / Base Camp', food: 'BLD' },
+  'DAYS 22–26': { accommodation: 'Expedition base-camp dome', food: 'BLD' },
+  'DAYS 27–32': { accommodation: 'Camp 2 / Camp 3 tents', food: 'BLD' },
+  'DAYS 33–38': { accommodation: 'Teahouse / lodge', food: 'BLD' },
+  'DAYS 39–43': { accommodation: 'Expedition base-camp dome', food: 'BLD' },
+  'DAYS 44–49': { accommodation: 'High-altitude camps', food: 'BLD' },
+  'DAYS 50–52': { accommodation: 'Expedition base-camp dome', food: 'BLD' },
+  'DAYS 53–54': { accommodation: 'Expedition base-camp dome', food: 'BLD' },
+  'DAYS 55–56': { accommodation: 'Base-camp packout camp', food: 'BLD' },
+  'DAYS 57–58': { accommodation: 'Hotel in Kathmandu', food: 'BLD' },
+  'DAY 59': { accommodation: 'Hotel in Kathmandu', food: 'BLD' },
+  'DAY 60': { accommodation: 'Departure day', food: 'B' },
+}
 
 const safeguards = [
   ['6 CYLINDERS PER CLIMBER', 'Carbon-composite cylinders, TopOut masks, precision regulators, and planned flow rates up to 4.0 L/min for the summit bid.'],
@@ -100,15 +130,23 @@ function ExpeditionHero() {
 }
 
 function ExpeditionOverview() {
-  return <section className="ev-overview ev-section" id="overview"><div className="ev-shell"><div className="ev-overview-grid"><div className="ev-overview-main"><span className="ev-section-index">// 01 ARCHITECTURE OF ASCENT</span><h2>THE HIGHEST SUMMIT ON EARTH.<br />GUIDED WITH UNCOMPROMISING CARE.</h2><div className="ev-blue-rule" /><p className="ev-lede">Climbing Mount Everest via the South Col is not merely a high-altitude endurance trial; it is a tactical alpine campaign requiring seamless meteorological forecasting, precise oxygen infrastructure, and close coordination between Western alpine mentors and Nepali Sherpa masters.</p><p className="ev-body-copy">Himalayan Zen Treks maintains a boutique roster: eight climbers per season, paired 1:1 with certified high-altitude Sherpa summiteers. We coordinate directly from Portland and Kathmandu, so gear vetting, conditioning check-ins, and acclimatization planning begin well before the team reaches the Khumbu Glacier.</p><div className="ev-pillar-grid" id="difference">{pillars.map(([title, body, Icon]) => <article className="ev-pillar" key={title as string}><Icon size={26} aria-hidden="true" /><h3>{title as string}</h3><p>{body as string}</p></article>)}</div></div><aside className="ev-overview-aside"><div className="ev-protocol"><span className="ev-section-index">EXPEDITION SPECS // SUMMARY</span><h3>EXPEDITION PROTOCOL AT A GLANCE</h3><dl>{[['PRIMARY REGION', 'Khumbu Himal, Nepal'], ['MAX ALTITUDE', '8,848.86 m (29,031.7 ft)'], ['ICEFALL ROTATIONS', '2 phased cycles'], ['OXYGEN FLOW', '2.0–4.0 L/min'], ['COMMUNICATIONS', 'Starlink & VHF'], ['EXPEDITION DOCTOR', 'Resident at EBC (5,364m)']].map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl><div className="ev-prerequisite"><strong>TECHNICAL PREREQUISITE</strong><p>Applicants must present a verified summit log including at least one 7,000m+ Himalayan or South American peak before confirmation.</p></div></div><figure className="ev-overview-photo"><Image src="/summit-climber.png" alt="A climber rests on a snowy Himalayan summit above the clouds" width={800} height={540} /><figcaption><span>FIELD DISPATCH ARCHIVE</span><strong>SUMMIT PUSH · SOUTH SUMMIT TRANSIT</strong></figcaption></figure></aside></div></div></section>
+  return <section className="ev-overview ev-section" id="overview"><div className="ev-shell"><div className="ev-overview-grid"><div className="ev-overview-main"><span className="ev-section-index">// 01 ARCHITECTURE OF ASCENT</span><h2>THE HIGHEST SUMMIT ON EARTH.<br />GUIDED WITH UNCOMPROMISING CARE.</h2><div className="ev-blue-rule" /><p className="ev-lede">Climbing Mount Everest via the South Col is not merely a high-altitude endurance trial; it is a tactical alpine campaign requiring seamless meteorological forecasting, precise oxygen infrastructure, and close coordination between Western alpine mentors and Nepali Sherpa masters.</p><p className="ev-body-copy">Himalayan Zen Treks maintains a boutique roster: eight climbers per season, paired 1:1 with certified high-altitude Sherpa summiteers. We coordinate directly from Portland and Kathmandu, so gear vetting, conditioning check-ins, and acclimatization planning begin well before the team reaches the Khumbu Glacier.</p><ExpeditionAccordion id="difference" items={features} /></div><aside className="ev-overview-aside"><div className="ev-protocol"><span className="ev-section-index">EXPEDITION SPECS // SUMMARY</span><h3>EXPEDITION PROTOCOL AT A GLANCE</h3><dl>{[['PRIMARY REGION', 'Khumbu Himal, Nepal'], ['MAX ALTITUDE', '8,848.86 m (29,031.7 ft)'], ['ICEFALL ROTATIONS', '2 phased cycles'], ['OXYGEN FLOW', '2.0–4.0 L/min'], ['COMMUNICATIONS', 'Starlink & VHF'], ['EXPEDITION DOCTOR', 'Resident at EBC (5,364m)']].map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl><div className="ev-prerequisite"><strong>TECHNICAL PREREQUISITE</strong><p>Applicants must present a verified summit log including at least one 7,000m+ Himalayan or South American peak before confirmation.</p></div></div><figure className="ev-overview-photo"><Image src="/summit-climber.png" alt="A climber rests on a snowy Himalayan summit above the clouds" width={800} height={540} /><figcaption><span>FIELD DISPATCH ARCHIVE</span><strong>SUMMIT PUSH · SOUTH SUMMIT TRANSIT</strong></figcaption></figure></aside></div></div></section>
 }
 
 function RouteAndCamps() {
-  return <section className="ev-camps ev-section" id="camps"><div className="ev-shell"><div className="ev-section-heading"><div><span className="ev-section-index">// 02 TACTICAL TOPOGRAPHY</span><h2>ROUTE &amp; CAMP BREAKDOWN</h2><p>From the bustling moraine of Everest Base Camp to the narrow ridge above the South Col, every altitude tier is a deliberate phase of the expedition.</p></div><span className="ev-route-chip">SOUTH COL / SOUTHEAST RIDGE · NEPAL ROUTE</span></div><div className="ev-camp-grid">{camps.map((camp) => <article className={`ev-camp-card${camp.summit ? ' ev-camp-summit' : ''}`} key={camp.stage}><div className="ev-camp-top"><span className={camp.summit ? 'ev-stage-final' : ''}>{camp.stage}</span><strong className={camp.urgent ? 'ev-red' : ''}>{camp.elevation}</strong></div><h3>{camp.title}</h3><p>{camp.body}</p><div className="ev-camp-meta"><span>{camp.meta[0]}</span><span>{camp.meta[1]}</span></div></article>)}</div><div className="ev-gallery">{[['/everest-summit.png', 'Summit climber on the roof of the world', 'TOP OF THE WORLD // 8,848M'], ['/everest-ridge.png', 'Roped climbers traverse the Southeast Ridge', 'SOUTHEAST RIDGE TRAVERSE'], ['/everest-camp.png', 'Expedition tents at Everest Base Camp', 'FIELD CAMP // KHUMBU GLACIER']].map(([src, alt, caption]) => <figure className="ev-gallery-item" key={src}><Image src={src} alt={alt} fill sizes="(max-width: 760px) 100vw, 33vw" /><figcaption>{caption}</figcaption></figure>)}</div></div></section>
+  return <section className="ev-camps ev-section" id="camps"><div className="ev-shell"><div className="ev-section-heading"><div><span className="ev-section-index">// 02 TACTICAL TOPOGRAPHY</span><h2>ROUTE &amp; CAMP BREAKDOWN</h2><p>From the bustling moraine of Everest Base Camp to the narrow ridge above the South Col, every altitude tier is a deliberate phase of the expedition.</p></div><span className="ev-route-chip">SOUTH COL / SOUTHEAST RIDGE · NEPAL ROUTE</span></div><ExpeditionAccordion id="camp-breakdown" className="ev-camp-accordion" items={camps.map((camp) => ({ title: camp.title, body: camp.body, label: camp.stage, value: camp.elevation, meta: camp.meta, urgent: 'urgent' in camp && camp.urgent, final: 'summit' in camp && camp.summit }))} /><div className="ev-gallery">{[['/everest-summit.png', 'Summit climber on the roof of the world', 'TOP OF THE WORLD // 8,848M'], ['/everest-ridge.png', 'Roped climbers traverse the Southeast Ridge', 'SOUTHEAST RIDGE TRAVERSE'], ['/everest-camp.png', 'Expedition tents at Everest Base Camp', 'FIELD CAMP // KHUMBU GLACIER']].map(([src, alt, caption]) => <figure className="ev-gallery-item" key={src}><Image src={src} alt={alt} fill sizes="(max-width: 760px) 100vw, 33vw" /><figcaption>{caption}</figcaption></figure>)}</div></div></section>
 }
 
 function ExpeditionItinerary() {
-  return <section className="ev-itinerary ev-section" id="itinerary"><div className="ev-shell"><div className="ev-section-heading"><div><span className="ev-section-index">// 03 STRATEGIC CHRONOLOGY</span><h2>60-DAY DETAILED ITINERARY</h2><p>Day-by-day progression from Kathmandu to the summit and return, paced around acclimatization windows and weather buffers.</p></div><span className="ev-route-chip">EXPEDITION PROTOCOL: 60-DAY SEQUENTIAL LOG</span></div><div className="ev-itinerary-list">{itinerary.map(([day, title, elevation, body], index) => <article className="ev-day" key={day}><div className="ev-day-heading"><div><span className={index === 10 ? 'ev-day-number ev-day-current' : 'ev-day-number'}>{day}</span><h3>{title}</h3></div><strong>{elevation}</strong></div><p>{body}</p></article>)}</div></div></section>
+  const items = itinerary.map(([day, title, elevation, body]) => ({
+    day,
+    title,
+    elevation,
+    body,
+    ...itineraryIncludedDetails[day],
+  }))
+
+  return <section className="ev-itinerary ev-section" id="itinerary"><div className="ev-shell"><div className="ev-section-heading"><div><span className="ev-section-index">// 03 STRATEGIC CHRONOLOGY</span><h2>60-DAY DETAILED ITINERARY</h2><p>Day-by-day progression from Kathmandu to the summit and return, paced around acclimatization windows and weather buffers.</p></div><span className="ev-route-chip">EXPEDITION PROTOCOL: 60-DAY SEQUENTIAL LOG</span></div><ItineraryAccordion items={items} /></div></section>
 }
 
 function SafetySection() {
