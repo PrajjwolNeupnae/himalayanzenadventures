@@ -25,6 +25,7 @@ const objectives = [
     image: '/everest-card.png',
     imageAlt: 'Climber ascending through the Khumbu Icefall beneath Everest',
     href: '/expeditions/everest',
+    featured: true,
   },
   {
     title: 'K2 Expedition (8,611 m)',
@@ -45,6 +46,7 @@ const objectives = [
     image: '/k2-card.png',
     imageAlt: 'Climber on the steep snow and rock route toward K2',
     href: 'mailto:expeditions@himalayanzen.com?subject=K2%20Expedition%20Dossier',
+    featured: false,
   },
   {
     title: 'Kangchenjunga (8,586 m)',
@@ -65,6 +67,7 @@ const objectives = [
     image: '/kangchenjunga-card.png',
     imageAlt: 'The Kangchenjunga massif rising above Himalayan foothills',
     href: 'mailto:expeditions@himalayanzen.com?subject=Kangchenjunga%20Expedition%20Dossier',
+    featured: false,
   },
   {
     title: 'Manaslu Expedition (8,163 m)',
@@ -85,6 +88,7 @@ const objectives = [
     image: '/manaslu-card.png',
     imageAlt: 'Manaslu peak above an alpine moraine camp',
     href: 'mailto:expeditions@himalayanzen.com?subject=Manaslu%20Expedition%20Dossier',
+    featured: false,
   },
   {
     title: 'Lobuche East Peak (6,119 m)',
@@ -105,6 +109,7 @@ const objectives = [
     image: '/lobuche-card.png',
     imageAlt: 'Climber on Lobuche East’s snowy, rocky summit ridge',
     href: 'mailto:expeditions@himalayanzen.com?subject=Lobuche%20East%20Dossier',
+    featured: false,
   },
   {
     title: 'Annapurna Sanctuary & Peak Prep',
@@ -125,15 +130,14 @@ const objectives = [
     image: '/annapurna-card.png',
     imageAlt: 'Trekkers entering the snowbound Annapurna Sanctuary',
     href: 'mailto:expeditions@himalayanzen.com?subject=Annapurna%20Sanctuary%20Dossier',
+    featured: false,
   },
 ]
 
 const filters = [
   { id: 'all', label: 'ALL OBJECTIVES' },
   { id: '8000m', label: '8,000M GIANTS' },
-  { id: '7000m', label: '7,000M TECHNICAL' },
   { id: 'prep', label: '6,000M PREPARATION' },
-  { id: 'cascades', label: 'NORTHWEST / CASCADES' },
 ] as const
 
 type FilterId = (typeof filters)[number]['id']
@@ -145,19 +149,76 @@ export function ExpeditionDirectory() {
     : objectives.filter((objective) => objective.category === activeFilter)
 
   return (
-    <>
-      <section className="dir-topline">
-        <div className="dir-shell dir-topline-inner">
-          <div><span className="dir-kicker">// 01 HIGH ALTITUDE OBJECTIVES</span><span className="dir-dot">•</span><span>EXPEDITIONARY DIRECTORY</span><span className="dir-dot">•</span><strong>SEASON 2026–2027</strong></div>
-          <p>High-altitude exploratory and summit management across Nepal, Tibet, and the Karakoram. Led by experienced high-altitude Sherpa teams.</p>
+    <section className="exp-directory dir-objectives" id="expedition-grid" aria-labelledby="objectives-heading">
+      <div className="dir-shell">
+        <div className="exp-directory-heading">
+          <div>
+            <span className="dir-kicker">SELECT YOUR OBJECTIVE</span>
+            <h2 id="objectives-heading">Expedition packages</h2>
+          </div>
+          <p>Every itinerary is shaped around its route, season, and team. Open a dossier to start a direct conversation with our expedition desk.</p>
         </div>
-      </section>
-      <section className="dir-heading dir-shell"><div><span className="dir-kicker">GLOBAL OBJECTIVE INDEX</span><h1>EXPEDITIONS &amp;<br /><span>HIGH PEAKS.</span></h1></div><div className="dir-standard"><div><span>OPERATIONS STANDARD</span><strong>IFMGA / NNMGA</strong></div><p>A transatlantic collective connecting Cascadia’s technical alpine preparation with generational Himalayan mountain knowledge.</p><span className="dir-verified"><span aria-hidden="true">✓</span> SHERPA-LED ON-MOUNTAIN TEAMS</span></div></section>
-      <section className="dir-filter-wrap"><div className="dir-shell dir-filter-bar"><div className="dir-filter-buttons" role="group" aria-label="Filter expedition objectives">{filters.map((filter) => {
-        const count = filter.id === 'all' ? objectives.length : objectives.filter((item) => item.category === filter.id).length
-        return <button type="button" key={filter.id} onClick={() => setActiveFilter(filter.id)} aria-pressed={activeFilter === filter.id} className={`dir-filter${activeFilter === filter.id ? ' is-active' : ''}`}><span>{filter.label}</span><small>[{String(count).padStart(2, '0')}]</small></button>
-      })}</div><div className="dir-filter-notes"><span><i className="blue-dot" /> 1:1 CLIMBER-TO-SHERPA RATIOS</span><span><i className="red-dot" /> PRE-VETTED RESUME REQUIRED</span></div></div></section>
-      <section className="dir-objectives" id="expedition-grid"><div className="dir-shell"><div className="dir-objective-intro"><div><span className="dir-kicker">SELECT YOUR OBJECTIVE</span><h2>THE HIGH PEAKS,<br />WITHOUT SHORTCUTS.</h2></div><p>Every itinerary is shaped around its route, season, and team. Browse the current objectives and open a dossier to start a direct conversation with our expedition desk.</p></div><div className="dir-card-grid" aria-live="polite">{visibleObjectives.map((objective) => <article className="dir-card" key={objective.title}><div className="dir-card-image"><Image src={objective.image} alt={objective.imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1050px) 50vw, 33vw" /><div className="dir-card-chips"><span>{objective.grade}</span><span className={objective.category === 'prep' ? 'prep-chip' : ''}>{objective.status}</span></div><span className="dir-card-region">{objective.region}</span></div><div className="dir-card-content"><div className="dir-card-heading"><span>{objective.eyebrow}</span><h3>{objective.title}</h3><p>{objective.subtitle}</p></div><div className="dir-metrics">{[['DURATION', objective.duration], ['MAX ALT', objective.altitude], ['SUPPORT', objective.support]].map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}</div><p className="dir-description">{objective.description}</p><div className="dir-difficulty"><div><span>TECHNICAL &amp; ENDURANCE RATING</span><strong>{objective.difficulty}</strong></div><div className="dir-difficulty-track" role="img" aria-label={`Difficulty rating: ${objective.rating} out of 100`}><span style={{ width: `${objective.rating}%` }} className={objective.category === 'prep' ? 'prep-level' : ''} /></div></div></div><div className="dir-card-footer"><div><span>BASE RATE</span><strong>{objective.price}</strong><small>{objective.priceNote}</small></div><Link href={objective.href} className="dir-dossier-link">VIEW EXPEDITION DOSSIER <ArrowRight size={14} /></Link></div></article>)}</div>{visibleObjectives.length === 0 && <div className="dir-empty"><span className="dir-kicker">NO CURRENT OBJECTIVES IN THIS BAND</span><h3>Talk with an expedition director.</h3><p>We can help plan a future departure or recommend a suitable progression objective.</p><a href="mailto:expeditions@himalayanzen.com">CONTACT THE EXPEDITION DESK <ArrowRight size={14} /></a></div>}</div></section>
-    </>
+
+        <div className="dir-filter-buttons exp-filters" role="group" aria-label="Filter expedition packages">
+          {filters.map((filter) => {
+            const count = filter.id === 'all' ? objectives.length : objectives.filter((item) => item.category === filter.id).length
+            const isActive = activeFilter === filter.id
+            return (
+              <button type="button" key={filter.id} onClick={() => setActiveFilter(filter.id)} aria-pressed={isActive} className={`dir-filter${isActive ? ' is-active' : ''}`}>
+                <span>{filter.label}</span>
+                <small>[{String(count).padStart(2, '0')}]</small>
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="dir-card-grid" aria-live="polite">
+          {visibleObjectives.map((objective) => (
+            <div className="exp-reveal" data-scroll-rise key={objective.title}>
+              <article className={`dir-card exp-package${objective.featured ? ' is-featured' : ''}`}>
+                <div className="dir-card-image">
+                  <Image src={objective.image} alt={objective.imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1050px) 50vw, 33vw" />
+                  <div className="dir-card-chips">
+                    {objective.featured ? <span className="exp-flagship">FLAGSHIP</span> : null}
+                    <span>{objective.grade}</span>
+                    <span className={objective.category === 'prep' ? 'prep-chip' : ''}>{objective.status}</span>
+                  </div>
+                  <span className="dir-card-region">{objective.region}</span>
+                </div>
+                <div className="dir-card-content">
+                  <div className="dir-card-heading">
+                    <span>{objective.eyebrow}</span>
+                    <h3>{objective.title}</h3>
+                    <p>{objective.subtitle}</p>
+                  </div>
+                  <div className="dir-metrics">
+                    {[['DURATION', objective.duration], ['MAX ALT', objective.altitude], ['SUPPORT', objective.support]].map(([label, value]) => (
+                      <div key={label}><span>{label}</span><strong>{value}</strong></div>
+                    ))}
+                  </div>
+                  <p className="dir-description">{objective.description}</p>
+                  <div className="dir-difficulty">
+                    <div><span>TECHNICAL &amp; ENDURANCE RATING</span><strong>{objective.difficulty}</strong></div>
+                    <div className="dir-difficulty-track" role="img" aria-label={`Difficulty rating: ${objective.rating} out of 100`}>
+                      <span style={{ width: `${objective.rating}%` }} className={objective.category === 'prep' ? 'prep-level' : ''} />
+                    </div>
+                  </div>
+                </div>
+                <div className="dir-card-footer">
+                  <div>
+                    <span>BASE RATE</span>
+                    <strong>{objective.price}</strong>
+                    <small>{objective.priceNote}</small>
+                  </div>
+                  <Link href={objective.href} className="dir-dossier-link">
+                    VIEW EXPEDITION DOSSIER <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
