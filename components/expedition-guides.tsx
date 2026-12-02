@@ -1,33 +1,33 @@
-import { Compass, HeartPulse, Mountain, Snowflake } from 'lucide-react'
+import Image from 'next/image'
 
 const guides = [
   {
-    icon: Mountain,
     role: 'Lead Sirdar · Khumbu',
-    title: 'Pasang Sherpa',
+    name: 'Pasang Sherpa',
     base: 'Everest Base Camp',
-    summary: 'Plans Icefall rope teams, rotation timing, and summit-day turnaround decisions for every 8,000m objective.',
+    image: '/pasang-profile.png',
+    alt: 'Pasang Sherpa, lead sirdar for Himalayan Zen Khumbu expeditions',
   },
   {
-    icon: Compass,
     role: 'Operations · Portland',
-    title: 'Expedition director',
+    name: 'Marcus Vance',
     base: 'Portland, Oregon',
-    summary: 'Runs pre-season conditioning, gear vetting, and the medical and permit paperwork before anyone flies to Nepal.',
+    image: '/marcus-profile.png',
+    alt: 'Marcus Vance, director of operations at Himalayan Zen',
   },
   {
-    icon: HeartPulse,
     role: 'Medicine · Base Camp',
-    title: 'Expedition physician',
+    name: 'Expedition physician',
     base: 'Everest Base Camp',
-    summary: 'Resident at Base Camp for oxygen saturation reviews, blood checks, and altitude illness response.',
+    image: '/hypoxia-lab.png',
+    alt: 'Climber training with a hypoxic mask in a physiology lab',
   },
   {
-    icon: Snowflake,
     role: 'Technical · Cascades',
-    title: 'Glacier instructor',
+    name: 'Glacier instructor',
     base: 'Mount Hood & Mount Rainier',
-    summary: 'Teaches crevasse rescue, steep-snow movement, and the Cascades conditioning check that every climber completes.',
+    image: '/rainier-clinic.png',
+    alt: 'Roped climbers practicing a crevasse rescue drill on a glacier',
   },
 ]
 
@@ -41,16 +41,20 @@ export function ExpeditionGuides() {
           <p>Each objective is led by a named guide who is responsible for the climbers on that route from the first briefing to the descent.</p>
         </div>
         <div className="exp-guide-grid">
-          {guides.map(({ icon: Icon, role, title, base, summary }) => (
-            <div className="exp-reveal" data-scroll-rise key={title}>
+          {guides.map(({ role, name, base, image, alt }) => (
+            <div className="exp-reveal" data-scroll-rise key={name}>
               <article className="exp-guide">
-                <span className="exp-guide-icon" aria-hidden="true">
-                  <Icon size={22} />
-                </span>
-                <span className="exp-guide-role">{role}</span>
-                <h3>{title}</h3>
-                <p>{summary}</p>
-                <span className="exp-guide-base">{base}</span>
+                <div className="exp-guide-media">
+                  <Image src={image} alt={alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" />
+                  <span className="exp-guide-shade" aria-hidden="true" />
+                  <div className="exp-guide-caption">
+                    <span className="exp-guide-role">{role}</span>
+                    <h3>{name}</h3>
+                  </div>
+                </div>
+                <footer className="exp-guide-footer">
+                  <span>{base}</span>
+                </footer>
               </article>
             </div>
           ))}
