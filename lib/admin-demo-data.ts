@@ -1,11 +1,14 @@
-export type AdminView = 'overview' | 'trips' | 'departures' | 'bookings' | 'guests'
+export type AdminView = 'overview' | 'packages' | 'departures' | 'bookings' | 'guests'
 
 export type Trip = {
   id: string
   name: string
   region: string
+  elevation: string
   season: string
   duration: string
+  guideRatio: string
+  permitWindow: string
   price: number
   status: 'Active' | 'Draft'
 }
@@ -36,11 +39,11 @@ export type Booking = {
 }
 
 export const demoTrips: Trip[] = [
-  { id: 'TR-001', name: 'Everest Base Camp & Kala Patthar', region: 'Khumbu, Nepal', season: 'Spring 2027', duration: '18 days', price: 6890, status: 'Active' },
-  { id: 'TR-002', name: 'Manaslu Circuit', region: 'Gorkha, Nepal', season: 'Autumn 2027', duration: '16 days', price: 4290, status: 'Active' },
-  { id: 'TR-003', name: 'Mount Kailash Kora', region: 'Ngari, Tibet', season: 'Summer 2027', duration: '14 days', price: 5190, status: 'Active' },
-  { id: 'TR-004', name: 'Annapurna Sanctuary', region: 'Annapurna, Nepal', season: 'Spring 2027', duration: '12 days', price: 3490, status: 'Draft' },
-  { id: 'TR-005', name: 'Mount Hood Alpine Skills', region: 'Oregon, USA', season: 'Winter 2027', duration: '4 days', price: 1290, status: 'Active' },
+  { id: 'TR-001', name: 'Everest Base Camp & Kala Patthar', region: 'Khumbu, Nepal', elevation: '5,545 M', season: 'Spring 2027', duration: '18 days', guideRatio: '1:2 Sherpa guide', permitWindow: 'MAR 01 – MAY 31, 2027', price: 6890, status: 'Active' },
+  { id: 'TR-002', name: 'Manaslu Circuit', region: 'Gorkha, Nepal', elevation: '5,106 M', season: 'Autumn 2027', duration: '16 days', guideRatio: '1:3 Trek leader', permitWindow: 'SEP 01 – OCT 15, 2027', price: 4290, status: 'Active' },
+  { id: 'TR-003', name: 'Mount Kailash Kora', region: 'Ngari, Tibet', elevation: '5,636 M', season: 'Summer 2027', duration: '14 days', guideRatio: '1:4 Guide team', permitWindow: 'JUN 01 – JUL 15, 2027', price: 5190, status: 'Active' },
+  { id: 'TR-004', name: 'Annapurna Sanctuary', region: 'Annapurna, Nepal', elevation: '4,130 M', season: 'Spring 2027', duration: '12 days', guideRatio: '1:4 Guide team', permitWindow: 'APR 01 – MAY 15, 2027', price: 3490, status: 'Draft' },
+  { id: 'TR-005', name: 'Mount Hood Alpine Skills', region: 'Oregon, USA', elevation: '3,429 M', season: 'Winter 2027', duration: '4 days', guideRatio: '1:4 Instructor', permitWindow: 'JAN 10 – JAN 25, 2027', price: 1290, status: 'Active' },
 ]
 
 export const demoDepartures: Departure[] = [
