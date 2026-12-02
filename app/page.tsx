@@ -14,6 +14,9 @@ import {
 import { LandingFooter, SiteHeader } from '@/components/site-chrome'
 import { DestinationShowcase } from '@/components/destination-showcase'
 import { DispatchSection, GuidesSection } from '@/components/landing-editorial'
+import { AnimatedCount } from '@/components/animated-count'
+import { ScrollReveal } from '@/components/scroll-reveal'
+import type { CSSProperties } from 'react'
 
 const expeditions = [
   {
@@ -124,11 +127,14 @@ const tickerItems = [
   { label: 'SMALL-TEAM EXPEDITIONS', icon: Users },
 ]
 
+const revealStyle = (index: number) => ({ '--reveal-delay': `${index * 90}ms` }) as CSSProperties
+
 export default function Home() {
   return (
     <>
       <SiteHeader landing />
       <main>
+        <ScrollReveal />
         <section className="landing-hero" aria-labelledby="landing-title">
           <video
             autoPlay
@@ -176,32 +182,32 @@ export default function Home() {
         </section>
 
         <section className="landing-about landing-shell" id="about-us">
-          <div className="landing-about-heading">
+          <div className="landing-about-heading" data-reveal>
             <span className="landing-eyebrow">ABOUT HIMALAYAN ZEN</span>
             <h2>ROOTED IN THE HIMALAYAS.<br />GUIDED FROM PORTLAND.</h2>
             <Link href="#why-us" className="landing-inline-link">MEET THE GUIDES <ArrowRight size={13} /></Link>
           </div>
-          <div className="landing-about-copy">
+          <div className="landing-about-copy" data-reveal style={revealStyle(1)}>
             <p>Founded by experienced Everest summiteers, <strong>Himalayan Zen Adventure Treks</strong> bridges Pacific Northwest alpine preparation in Portland, Oregon with authentic high-altitude expeditions and sacred journeys across Nepal and Tibet.</p>
             <p>We specialize in small teams, safety-first Sherpa leadership, and tailor-made itineraries—so every climber and trekker experiences the highest peaks with uncompromised logistics and mindful stewardship.</p>
-            <div className="landing-stats">
-              <div><strong>342+</strong><span>ADVENTURE REVIEWS</span></div>
-              <div><strong>8+</strong><span>8,000M PEAKS</span></div>
-              <div><strong>98%</strong><span>WOULD RECOMMEND</span></div>
-              <div><strong className="stat-blue">4.9<Star size={15} fill="currentColor" /></strong><span>AVERAGE RATING</span></div>
+            <div className="landing-stats" data-reveal>
+              <div><strong><AnimatedCount end={342} suffix="+" /></strong><span>ADVENTURE REVIEWS</span></div>
+              <div><strong><AnimatedCount end={8} suffix="+" /></strong><span>8,000M PEAKS</span></div>
+              <div><strong><AnimatedCount end={98} suffix="%" /></strong><span>WOULD RECOMMEND</span></div>
+              <div><strong className="stat-blue"><AnimatedCount end={4.9} decimals={1} /><Star size={15} fill="currentColor" /></strong><span>AVERAGE RATING</span></div>
             </div>
           </div>
         </section>
 
         <section className="featured-expeditions" id="featured">
           <div className="landing-shell">
-            <div className="landing-section-heading">
+            <div className="landing-section-heading" data-reveal>
               <div><span className="landing-eyebrow">WORLDWIDE OBJECTIVES</span><h2>FEATURED EXPEDITIONS &amp; TREKS</h2></div>
               <p>Meticulously planned alpine ascents and sacred journeys led by veteran Everest summiteers with small client-to-guide ratios.</p>
             </div>
             <div className="expedition-grid">
-              {expeditions.map((trip) => (
-                <Link href="/expeditions/everest" className="expedition-card" key={trip.title}>
+              {expeditions.map((trip, index) => (
+                <Link href="/expeditions/everest" className="expedition-card" key={trip.title} data-reveal style={revealStyle(index)}>
                   <Image src={trip.image} alt={trip.alt} fill sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 25vw" />
                   <span className="expedition-badge">{trip.tag}</span>
                   <span className="expedition-duration">{trip.duration}</span>
@@ -216,7 +222,7 @@ export default function Home() {
                 </Link>
               ))}
             </div>
-            <div className="more-objectives">
+            <div className="more-objectives" data-reveal>
               <strong>MORE OBJECTIVES:</strong>
               <Link href="/expeditions/everest">KANCHENJUNGA 8,586M</Link><i />
               <Link href="/expeditions/everest">MAKALU 8,485M</Link><i />
@@ -233,22 +239,22 @@ export default function Home() {
         <div className="field-ticker" aria-label="Expedition highlights"><div className="field-ticker-track">{[...tickerItems, ...tickerItems].map(({ label, icon: Icon }, index) => <span className="field-ticker-item" key={`${label}-${index}`}><Icon size={14} aria-hidden="true" /><span>{label}</span></span>)}</div></div>
 
         <section className="why-section landing-shell" id="why-us">
-          <div className="why-heading">
+          <div className="why-heading" data-reveal>
             <div><span className="landing-eyebrow">UNCOMPROMISING MOUNTAIN ETHOS</span><h2>EXPERIENCE YOU CAN COUNT ON.<br />FROM PORTLAND TO THE HIGH HIMALAYAS.</h2></div>
             <p>Unlike mass-market tour portals, <strong>Himalayan Zen</strong> is an alpine outfitter founded on real high-altitude grit and spiritual mindfulness. We pair elite Sherpa mountaineers with seamless coordination from the Pacific Northwest.</p>
           </div>
-          <div className="principle-grid">{principles.map((item) => <article className="principle-card" key={item.number}><div className="principle-image"><Image src={item.image} alt={item.alt} fill sizes="(max-width: 600px) 100vw, 25vw" /></div><span>{item.number} / {item.label}</span><h3>{item.title}</h3><p>{item.body}</p></article>)}</div>
+          <div className="principle-grid">{principles.map((item, index) => <article className="principle-card" key={item.number} data-reveal style={revealStyle(index)}><div className="principle-image"><Image src={item.image} alt={item.alt} fill sizes="(max-width: 600px) 100vw, 25vw" /></div><span>{item.number} / {item.label}</span><h3>{item.title}</h3><p>{item.body}</p></article>)}</div>
         </section>
 
         <section className="stories-section" id="stories"><div className="landing-shell">
-          <div className="stories-heading"><div><span className="landing-eyebrow">FROM THE FIELD</span><h2>STORIES &amp; CLIMBER DISPATCHES</h2></div><p>4.9★ AVERAGE RATING&nbsp; · &nbsp;340+ VERIFIED HIGH-ALTITUDE EXPEDITIONS</p></div>
-          <div className="story-grid">{stories.map((story) => <article className="story-card" key={story.name}><div className="story-stars" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, index) => <Star size={13} fill="currentColor" key={index} />)}</div><blockquote>“{story.quote}”</blockquote><div className="story-byline"><div><strong>{story.name}</strong><span>{story.trip}</span></div><span className="verified-label">VERIFIED</span></div></article>)}</div>
+          <div className="stories-heading" data-reveal><div><span className="landing-eyebrow">FROM THE FIELD</span><h2>STORIES &amp; CLIMBER DISPATCHES</h2></div><p>4.9★ AVERAGE RATING&nbsp; · &nbsp;340+ VERIFIED HIGH-ALTITUDE EXPEDITIONS</p></div>
+          <div className="story-grid">{stories.map((story, index) => <article className="story-card" key={story.name} data-reveal style={revealStyle(index)}><div className="story-stars" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, index) => <Star size={13} fill="currentColor" key={index} />)}</div><blockquote>“{story.quote}”</blockquote><div className="story-byline"><div><strong>{story.name}</strong><span>{story.trip}</span></div><span className="verified-label">VERIFIED</span></div></article>)}</div>
         </div></section>
 
         <GuidesSection />
         <DispatchSection />
 
-        <section className="landing-contact" id="contact"><Image src="/summit-climber.png" alt="A climber on a high Himalayan ridge" fill sizes="100vw" /><div className="landing-contact-overlay" /><div className="landing-shell landing-contact-inner"><div><span className="landing-eyebrow">YOUR NEXT OBJECTIVE</span><h2>MAKE IT HAPPEN.</h2><p>Tell us your mountaineering ambitions, timeframe, and experience level. Connect directly with our expedition directors in Portland or our summit leaders in Kathmandu.</p><div className="contact-buttons"><a href="https://wa.me/15039982034" className="landing-button landing-button-blue"><Phone size={14} /> CHAT ON WHATSAPP <ArrowRight size={14} /></a><a href="mailto:himalayan.zen.adventure@gmail.com" className="landing-button landing-button-ghost"><Mail size={14} /> EMAIL PORTLAND OFFICE</a></div><div className="contact-details"><div><span>PORTLAND, USA</span><strong>+1-503-998-2034</strong></div><div><span>KATHMANDU BASE</span><strong>NEPAL EXPEDITION HQ</strong></div><div><span>RESPONSE TIME</span><strong>WITHIN 24 HOURS</strong></div></div></div></div></section>
+        <section className="landing-contact" id="contact"><Image src="/summit-climber.png" alt="A climber on a high Himalayan ridge" fill sizes="100vw" /><div className="landing-contact-overlay" /><div className="landing-shell landing-contact-inner" data-reveal><div><span className="landing-eyebrow">YOUR NEXT OBJECTIVE</span><h2>MAKE IT HAPPEN.</h2><p>Tell us your mountaineering ambitions, timeframe, and experience level. Connect directly with our expedition directors in Portland or our summit leaders in Kathmandu.</p><div className="contact-buttons"><a href="https://wa.me/15039982034" className="landing-button landing-button-blue"><Phone size={14} /> CHAT ON WHATSAPP <ArrowRight size={14} /></a><a href="mailto:himalayan.zen.adventure@gmail.com" className="landing-button landing-button-ghost"><Mail size={14} /> EMAIL PORTLAND OFFICE</a></div><div className="contact-details"><div><span>PORTLAND, USA</span><strong>+1-503-998-2034</strong></div><div><span>KATHMANDU BASE</span><strong>NEPAL EXPEDITION HQ</strong></div><div><span>RESPONSE TIME</span><strong>WITHIN 24 HOURS</strong></div></div></div></div></section>
       </main>
       <LandingFooter />
     </>
