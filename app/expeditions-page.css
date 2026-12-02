@@ -165,44 +165,134 @@
   min-width: 0;
 }
 
-.exp-package {
-  position: relative;
+.exp-card-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+
+.exp-card {
   height: 100%;
+  overflow: hidden;
+  background: #ffffff;
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s ease;
 }
 
-.exp-package:hover {
+.exp-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 28px 48px -28px rgb(10 15 22 / 0.55);
 }
 
-.exp-package.is-featured {
-  box-shadow: inset 0 3px 0 #2563eb;
+.exp-card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
 }
 
-.exp-package.is-featured:hover {
-  box-shadow: inset 0 3px 0 #2563eb, 0 28px 48px -28px rgb(10 15 22 / 0.55);
+.exp-card-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #0a0f16;
+  color: #ffffff;
 }
 
-.exp-package .dir-card-image img {
+.exp-card-media img {
+  object-fit: cover;
   transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.exp-package:hover .dir-card-image img {
+.exp-card:hover .exp-card-media img {
   transform: scale(1.06);
 }
 
-.exp-package .dir-dossier-link svg {
-  transition: transform 0.3s ease;
+.exp-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(10 15 22 / 0) 40%, rgb(10 15 22 / 0.9) 100%);
 }
 
-.exp-package:hover .dir-dossier-link svg {
-  transform: translateX(4px);
+.exp-card-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.35rem 0.6rem;
+  background: #2563eb;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-.exp-flagship {
-  background: #2563eb !important;
-  color: #ffffff !important;
+.exp-card-overlay {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.exp-card-region {
+  color: #93b4ff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.exp-card-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.exp-card-meta {
+  color: rgb(255 255 255 / 0.78);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+.exp-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgb(15 23 42 / 0.1);
+  border-top: 0;
+}
+
+.exp-card-price {
+  color: #475569;
+  font-size: 0.875rem;
+}
+
+.exp-card-price strong {
+  margin-left: 0.25rem;
+  color: #0f172a;
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.exp-card-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgb(15 23 42 / 0.15);
+  color: #0f172a;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.exp-card:hover .exp-card-arrow {
+  transform: translate(2px, -2px);
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #ffffff;
 }
 
 .exp-guide-grid {
@@ -510,12 +600,6 @@
     animation-range: entry 0% cover 32%;
   }
 
-  .exp-package .dir-difficulty-track span {
-    transform-origin: left center;
-    animation: exp-bar linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 40%;
-  }
 }
 
 @keyframes exp-rise {
@@ -527,16 +611,6 @@
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-@keyframes exp-bar {
-  from {
-    transform: scaleX(0);
-  }
-
-  to {
-    transform: scaleX(1);
   }
 }
 
@@ -591,29 +665,28 @@
 
 @media (prefers-reduced-motion: reduce) {
   .exp-button,
-  .exp-package,
-  .exp-package .dir-card-image img,
-  .exp-package .dir-dossier-link svg,
+  .exp-card,
+  .exp-card-media img,
+  .exp-card-arrow,
   .exp-guide,
   .exp-topic {
     transition: none;
   }
 
   .exp-button:hover,
-  .exp-package:hover,
+  .exp-card:hover,
   .exp-guide:hover,
   .exp-topic:hover {
     transform: none;
     padding-left: 1.5rem;
   }
 
-  .exp-package:hover .dir-card-image img,
-  .exp-package:hover .dir-dossier-link svg {
+  .exp-card:hover .exp-card-media img,
+  .exp-card:hover .exp-card-arrow {
     transform: none;
   }
 
   .exp-reveal,
-  .exp-package .dir-difficulty-track span,
   .exp-hero-content > * {
     animation: none;
   }
