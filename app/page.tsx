@@ -194,7 +194,7 @@ export default function Home() {
               <div><strong><AnimatedCount end={342} suffix="+" /></strong><span>ADVENTURE REVIEWS</span></div>
               <div><strong><AnimatedCount end={8} suffix="+" /></strong><span>8,000M PEAKS</span></div>
               <div><strong><AnimatedCount end={98} suffix="%" /></strong><span>WOULD RECOMMEND</span></div>
-              <div><strong className="stat-blue"><AnimatedCount end={4.9} decimals={1} /><Star size={15} fill="currentColor" /></strong><span>AVERAGE RATING</span></div>
+              <div><strong className="stat-blue"><AnimatedCount end={4.9} decimals={1} /><Star size={26} fill="currentColor" /></strong><span>AVERAGE RATING</span></div>
             </div>
           </div>
         </section>
