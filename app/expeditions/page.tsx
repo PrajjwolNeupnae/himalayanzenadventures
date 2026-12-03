@@ -7,7 +7,6 @@ import { ExpeditionInclusions } from '@/components/expedition-inclusions'
 import { ExpeditionScreening } from '@/components/expedition-screening'
 import { ExpeditionJournal } from '@/components/expedition-journal'
 import { ExpeditionConsult } from '@/components/expedition-consult'
-import '../expeditions-page.css'
 
 export const metadata: Metadata = {
   title: 'Expeditions & High Peaks | Himalayan Zen',
@@ -18,7 +17,7 @@ export default function ExpeditionsPage() {
   return (
     <>
       <ExpeditionHeader />
-      <main className="directory-page expeditions-page">
+      <main className="bg-[#f6f7f9] font-hz-body text-[#0f172a] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-[3px] [&_a:focus-visible]:outline-[#2563eb] [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-[3px] [&_button:focus-visible]:outline-[#2563eb]">
         <ExpeditionHero />
         <ExpeditionDirectory />
         <ExpeditionGuides />

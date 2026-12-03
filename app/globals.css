@@ -4,6 +4,33 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme inline {
+  --font-hz-display: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+  --font-hz-body: 'Work Sans', Arial, sans-serif;
+  --animate-exp-rise: exp-rise linear both;
+  --animate-exp-fade-up: exp-fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes exp-rise {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes exp-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
 :root{color-scheme:light;--ink:#111;--paper:#f9f9fb;--red:#d62828;--slate:#59616a;--line:#e2e4e6;--font-body:Arial,sans-serif;--font-display:'Arial Narrow',Impact,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
