@@ -15,8 +15,8 @@ export function RegionSelector() {
   return (
     <section id="regions" aria-labelledby="regions-title" className="bg-white py-24">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-        <div className="relative h-[400px] sm:h-[520px] lg:h-[680px] [&:hover_*]:[animation-play-state:paused]">
-          <div className="absolute left-1/2 top-1/2 size-0 origin-center scale-50 animate-region-spin sm:scale-[0.8] lg:scale-100 motion-reduce:animate-none">
+        <div className="relative h-[200px] overflow-hidden sm:h-[300px] lg:h-[490px] [&:hover_*]:[animation-play-state:paused]">
+          <div className="absolute bottom-0 left-1/2 size-0 origin-bottom scale-50 animate-region-spin sm:scale-[0.8] lg:scale-[1.3] motion-reduce:animate-none">
             {regions.map((region, index) => {
               const angle = index * ANGLE_STEP
               const isActive = region.id === activeRegion.id
@@ -51,7 +51,7 @@ export function RegionSelector() {
             })}
           </div>
 
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center pb-6">
             <div className="pointer-events-auto max-w-[170px] text-center sm:max-w-[260px] lg:max-w-[300px]">
               <span className="text-xs font-semibold tracking-[0.2em] text-blue-600 uppercase">By area &amp; region</span>
               <h2 id="regions-title" className="mt-3 font-hz-display text-xl leading-tight text-balance text-neutral-900 uppercase sm:text-4xl lg:text-5xl">
