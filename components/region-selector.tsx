@@ -57,7 +57,7 @@ export function RegionSelector() {
               <h2 id="regions-title" className="mt-3 font-hz-display text-xl leading-tight text-balance text-neutral-900 uppercase sm:text-4xl lg:text-5xl">
                 Choose your destination
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-neutral-600">
+              <p className="mt-4 hidden text-sm leading-relaxed text-neutral-600 lg:block">
                 Select an area to see its treks, summits, and expedition packages.
               </p>
             </div>
