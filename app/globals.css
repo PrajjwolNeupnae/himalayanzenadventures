@@ -10,15 +10,9 @@
   --animate-exp-rise: exp-rise linear both;
   --animate-exp-fade-up: exp-fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-region-spin: region-spin 60s linear infinite;
-  --animate-region-counter: region-counter 60s linear infinite;
   @keyframes region-spin {
     to {
-      transform: rotate(360deg);
-    }
-  }
-  @keyframes region-counter {
-    to {
-      transform: rotate(-360deg);
+      --spin: 360deg;
     }
   }
   @keyframes exp-rise {
@@ -41,6 +35,12 @@
       transform: none;
     }
   }
+}
+
+@property --spin {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
 }
 
 :root{color-scheme:light;--ink:#111;--paper:#f9f9fb;--red:#d62828;--slate:#59616a;--line:#e2e4e6;--font-body:Arial,sans-serif;--font-display:'Arial Narrow',Impact,sans-serif}

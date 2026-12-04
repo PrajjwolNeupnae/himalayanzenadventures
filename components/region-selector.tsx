@@ -2,11 +2,12 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { regions } from '@/lib/regions'
 
-const ANGLE_STEP = 360 / regions.length
+const RING_SLOTS = [...regions, ...regions]
+const ANGLE_STEP = 360 / RING_SLOTS.length
 
 export function RegionSelector() {
   const [activeId, setActiveId] = useState(regions[0].id)
@@ -15,37 +16,50 @@ export function RegionSelector() {
   return (
     <section id="regions" aria-labelledby="regions-title" className="bg-white py-24">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-        <div className="relative h-[200px] overflow-hidden sm:h-[300px] lg:h-[490px] [&:hover_*]:[animation-play-state:paused]">
-          <div className="absolute bottom-0 left-1/2 size-0 origin-bottom scale-50 animate-region-spin sm:scale-[0.8] lg:scale-[1.3] motion-reduce:animate-none">
-            {regions.map((region, index) => {
+        <div
+          className="relative overflow-hidden [--card:96px] [--rx:120px] [--ry:150px] sm:[--card:132px] sm:[--rx:300px] sm:[--ry:230px] lg:[--card:150px] lg:[--rx:520px] lg:[--ry:400px] [&:hover_*]:[animation-play-state:paused]"
+          style={{ height: 'calc(var(--ry) + var(--card) + 1rem)' }}
+        >
+          <div className="absolute bottom-0 left-1/2 size-0 animate-region-spin motion-reduce:animate-none">
+            {RING_SLOTS.map((region, index) => {
               const angle = index * ANGLE_STEP
               const isActive = region.id === activeRegion.id
+              const isRepeatedSlot = index >= regions.length
+              const slotStyle = {
+                '--a': `calc(var(--spin) + ${angle}deg)`,
+                transform:
+                  'translate(calc(sin(var(--a)) * var(--rx) - 50%), calc(cos(var(--a)) * var(--ry) * -1 - var(--card) / 2))',
+              } as CSSProperties
+              const packageCount = `${region.packages.length} ${region.packages.length === 1 ? 'package' : 'packages'}`
 
               return (
                 <div
-                  key={region.id}
-                  className="absolute left-0 top-0 size-0"
-                  style={{ transform: `rotate(${angle}deg) translateY(-250px)` }}
+                  key={`${region.id}-${index}`}
+                  aria-hidden={isRepeatedSlot || undefined}
+                  className="absolute left-0 top-0 w-[var(--card)]"
+                  style={slotStyle}
                 >
                   <button
                     type="button"
+                    tabIndex={isRepeatedSlot ? -1 : undefined}
                     aria-pressed={isActive}
-                    aria-label={`${region.name}, ${region.packages.length} ${region.packages.length === 1 ? 'package' : 'packages'}`}
+                    aria-label={`${region.name}, ${packageCount}`}
                     onClick={() => setActiveId(region.id)}
-                    className={`absolute left-0 top-0 size-[150px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[28px] bg-neutral-900 shadow-lg transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${
+                    className={`relative block size-[var(--card)] overflow-hidden rounded-[28px] bg-neutral-900 shadow-lg transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${
                       isActive ? 'outline-3 outline-offset-4 outline-solid outline-blue-600' : ''
                     }`}
+                    style={{ transform: 'rotate(calc(sin(var(--a)) * -12deg))' }}
                   >
                     <Image src={region.image} alt="" fill sizes="150px" className="object-cover" />
-                    <span className="absolute inset-0" style={{ transform: `rotate(${-angle}deg)` }}>
-                      <span className="absolute inset-0 flex animate-region-counter flex-col justify-end bg-linear-to-t from-neutral-900/85 via-neutral-900/20 to-transparent p-4 text-left motion-reduce:animate-none">
-                        <span className="font-hz-display text-xl uppercase leading-none text-white">{region.name}</span>
-                        <span className="mt-1 text-xs tracking-[0.12em] text-white/80 uppercase">
-                          {region.packages.length} {region.packages.length === 1 ? 'package' : 'packages'}
-                        </span>
-                      </span>
-                    </span>
                   </button>
+                  <span className="mt-4 block text-center" aria-hidden="true">
+                    <span className="block font-hz-display text-xs leading-none whitespace-nowrap text-neutral-900 uppercase sm:text-base lg:text-xl">
+                      {region.name}
+                    </span>
+                    <span className="mt-1 block text-[10px] tracking-[0.12em] whitespace-nowrap text-neutral-500 uppercase lg:text-xs">
+                      {packageCount}
+                    </span>
+                  </span>
                 </div>
               )
             })}
