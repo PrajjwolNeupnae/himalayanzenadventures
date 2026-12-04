@@ -48,7 +48,6 @@ export function RegionSelector() {
                     className={`relative block size-[var(--card)] overflow-hidden rounded-[28px] bg-neutral-900 shadow-lg transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${
                       isActive ? 'outline-3 outline-offset-4 outline-solid outline-blue-600' : ''
                     }`}
-                    style={{ transform: 'rotate(calc(sin(var(--a)) * -12deg))' }}
                   >
                     <Image src={region.image} alt="" fill sizes="150px" className="object-cover" />
                   </button>
