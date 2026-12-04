@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { LandingFooter, SiteHeader } from '@/components/site-chrome'
 import { DestinationShowcase } from '@/components/destination-showcase'
+import { RegionSelector } from '@/components/region-selector'
 import { DispatchSection, GuidesSection } from '@/components/landing-editorial'
 import { AnimatedCount } from '@/components/animated-count'
 import { ScrollReveal } from '@/components/scroll-reveal'
@@ -198,6 +199,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <RegionSelector />
 
         <section className="featured-expeditions" id="featured">
           <div className="landing-shell">
