@@ -85,6 +85,11 @@ export function RegionSelector() {
             })}
           </div>
 
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_bottom,transparent,white)] lg:h-40"
+          />
+
           <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center pb-6">
             <div className="pointer-events-auto max-w-[260px] text-center lg:max-w-[300px]">
               <span className="text-xs font-semibold tracking-[0.2em] text-blue-600 uppercase">By area &amp; region</span>
