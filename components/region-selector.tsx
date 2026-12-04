@@ -11,10 +11,11 @@ const ANGLE_STEP = 360 / RING_SLOTS.length
 
 export function RegionSelector() {
   const [activeId, setActiveId] = useState(regions[0].id)
+  const [highlightedIndex, setHighlightedIndex] = useState<number | null>(null)
   const activeRegion = regions.find((region) => region.id === activeId) ?? regions[0]
 
   return (
-    <section id="regions" aria-labelledby="regions-title" className="bg-white py-24">
+    <section id="regions" aria-labelledby="regions-title" className="cursor-text bg-white py-24">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
         <div
           className="relative overflow-hidden [--card:96px] [--rx:120px] [--ry:150px] sm:[--card:132px] sm:[--rx:300px] sm:[--ry:230px] lg:[--card:150px] lg:[--rx:520px] lg:[--ry:400px] [&:hover_*]:[animation-play-state:paused]"
@@ -24,6 +25,8 @@ export function RegionSelector() {
             {RING_SLOTS.map((region, index) => {
               const angle = index * ANGLE_STEP
               const isActive = region.id === activeRegion.id
+              const isHighlighted = highlightedIndex === index
+              const isDimmed = highlightedIndex !== null && !isHighlighted
               const isRepeatedSlot = index >= regions.length
               const slotStyle = {
                 '--a': `calc(var(--spin) + ${angle}deg)`,
@@ -36,7 +39,11 @@ export function RegionSelector() {
                 <div
                   key={`${region.id}-${index}`}
                   aria-hidden={isRepeatedSlot || undefined}
-                  className="absolute left-0 top-0 w-[var(--card)]"
+                  onPointerEnter={() => setHighlightedIndex(index)}
+                  onPointerLeave={() => setHighlightedIndex(null)}
+                  className={`absolute left-0 top-0 w-[var(--card)] transition-[filter,opacity] duration-300 motion-reduce:transition-none ${
+                    isHighlighted ? 'z-10' : ''
+                  } ${isDimmed ? 'opacity-40 blur-[3px]' : ''}`}
                   style={slotStyle}
                 >
                   <button
@@ -45,9 +52,11 @@ export function RegionSelector() {
                     aria-pressed={isActive}
                     aria-label={`${region.name}, ${packageCount}`}
                     onClick={() => setActiveId(region.id)}
-                    className={`relative block size-[var(--card)] overflow-hidden rounded-[28px] bg-neutral-900 shadow-lg transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${
-                      isActive ? 'outline-3 outline-offset-4 outline-solid outline-blue-600' : ''
-                    }`}
+                    onFocus={() => setHighlightedIndex(index)}
+                    onBlur={() => setHighlightedIndex(null)}
+                    className={`relative block size-[var(--card)] cursor-text overflow-hidden rounded-[28px] bg-neutral-900 shadow-lg transition-transform duration-300 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${
+                      isHighlighted ? 'scale-[1.9]' : ''
+                    } ${isActive ? 'outline-3 outline-offset-4 outline-solid outline-blue-600' : ''}`}
                   >
                     <Image src={region.image} alt="" fill sizes="150px" className="object-cover" />
                   </button>
