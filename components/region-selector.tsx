@@ -24,7 +24,7 @@ export function RegionSelector() {
     <section id="regions" aria-labelledby="regions-title" className="cursor-text bg-white py-16 sm:py-24">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
         <div
-          className="relative hidden overflow-hidden sm:block [--card:132px] [--rx:300px] [--ry:230px] lg:[--card:150px] lg:[--rx:520px] lg:[--ry:400px] [&:hover_*]:[animation-play-state:paused]"
+          className="relative hidden overflow-x-clip [clip-path:inset(-100%_0_0_0)] sm:block [--card:132px] [--rx:300px] [--ry:230px] lg:[--card:150px] lg:[--rx:520px] lg:[--ry:400px] [&:hover_*]:[animation-play-state:paused]"
           style={{ height: 'calc(var(--ry) + var(--card) + 1rem)' }}
         >
           <div className="absolute bottom-0 left-1/2 size-0 animate-region-spin motion-reduce:animate-none">
@@ -52,9 +52,7 @@ export function RegionSelector() {
                   style={slotStyle}
                 >
                   <div
-                    className={`flex flex-col items-center transition-[scale] duration-300 motion-reduce:transition-none ${
-                      isHighlighted ? 'scale-[1.9]' : ''
-                    }`}
+                    className="flex flex-col items-center"
                     style={{ transform: TOP_CARD_SCALE }}
                   >
                     <button
@@ -65,7 +63,9 @@ export function RegionSelector() {
                       onClick={() => setActiveId(region.id)}
                       onFocus={() => setHighlightedIndex(index)}
                       onBlur={() => setHighlightedIndex(null)}
-                      className={`relative block size-[var(--card)] cursor-text overflow-hidden rounded-[28px] bg-neutral-900 shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${
+                      className={`relative block origin-bottom size-[var(--card)] cursor-text overflow-hidden rounded-[28px] bg-neutral-900 shadow-lg transition-transform duration-300 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${
+                        isHighlighted ? 'scale-[1.9]' : ''
+                      } ${
                         isActive ? 'outline-3 outline-offset-4 outline-solid outline-blue-600' : ''
                       }`}
                     >
